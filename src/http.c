@@ -26,7 +26,6 @@
 #include <float.h>
 #include <time.h>
 #include <stdio.h>
-#include <string.h>
 
 #include "kore.h"
 #include "http.h"
@@ -683,10 +682,10 @@ void
 http_response_fileref(struct http_request *req, int status,
     struct kore_fileref *ref)
 {
-	struct tm	*tm;
-	time_t		mtime;
-	char		tbuf[128];
-	const char	*media_type, *modified;
+	struct tm		*tm;
+	time_t			mtime;
+	char			tbuf[128];
+	const char		*media_type, *modified;
 
 	if (req->owner == NULL)
 		return;
@@ -931,7 +930,8 @@ http_header_recv(struct netbuf *nb)
 			return (KORE_RESULT_OK);
 		}
 
-		if (req->content_length > http_body_max) {
+		if (((nb->s_off - len) > req->content_length) ||
+		    (req->content_length > http_body_max)) {
 			req->flags |= HTTP_REQUEST_DELETE;
 			http_error_response(req->owner,
 			    HTTP_STATUS_REQUEST_ENTITY_TOO_LARGE);
@@ -2496,6 +2496,11 @@ http_response_normal(struct http_request *req, struct connection *c,
 			http_write_response_cookie(ck);
 
 		TAILQ_FOREACH(hdr, &(req->resp_headers), list) {
+			kore_buf_appendf(header_buf, "%s: %s\r\n",
+			    hdr->header, hdr->value);
+		}
+
+		TAILQ_FOREACH(hdr, &(req->rt->dom->headers), list) {
 			kore_buf_appendf(header_buf, "%s: %s\r\n",
 			    hdr->header, hdr->value);
 		}
