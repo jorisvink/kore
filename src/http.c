@@ -2031,6 +2031,7 @@ http_request_new(struct connection *c, const char *host,
 	req->http_body_fd = -1;
 	req->hdlr_extra = NULL;
 	req->content_length = 0;
+	req->response_length = 0;
 	req->query_string = NULL;
 	req->http_body_length = 0;
 	req->http_body_offset = 0;
@@ -2539,7 +2540,7 @@ http_response_normal(struct http_request *req, struct connection *c,
 		http_start_recv(c);
 
 	if (req != NULL)
-		req->content_length = len;
+		req->response_length = len;
 
 	kore_buf_cleanup(&buf);
 }

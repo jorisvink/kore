@@ -178,7 +178,7 @@ kore_accesslog(struct http_request *req, struct kore_domain *dom)
 		len = snprintf(worker->lb.buf + worker->lb.offset, avail,
 		    "%s - %s [%s] \"%s %s %s\" %d %" PRIu64" \"%s\" \"%s\"\n",
 		    addr, cn, tbuf, method, req->path, http_version,
-		    req->status, req->content_length, referer, req->agent);
+		    req->status, req->response_length, referer, req->agent);
 		if (len == -1)
 			fatal("failed to create log entry");
 

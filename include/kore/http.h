@@ -289,6 +289,7 @@ struct http_request {
 	u_int64_t			http_body_length;
 	u_int64_t			http_body_offset;
 	u_int64_t			content_length;
+	u_int64_t			response_length;
 	void				*hdlr_extra;
 	size_t				state_len;
 	char				*query_string;
