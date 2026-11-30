@@ -5272,7 +5272,10 @@ pyhttp_websocket_handshake(struct pyhttp_request *pyreq, PyObject *args)
 	if (!PyArg_ParseTuple(args, "OOO", &onconnect, &onmsg, &ondisconnect))
 		return (NULL);
 
-	kore_websocket_handshake(pyreq->req, NULL, NULL, NULL);
+	if (!kore_websocket_handshake(pyreq->req, NULL, NULL, NULL)) {
+		PyErr_SetString(PyExc_RuntimeError, "websocket handshake fail");
+		return (NULL);
+	}
 
 	c = pyreq->req->owner;
 
