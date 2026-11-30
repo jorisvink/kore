@@ -1902,8 +1902,8 @@ http_request_new(struct connection *c, const char *host,
 {
 	struct kore_domain		*dom;
 	struct http_request		*req;
-	size_t				qsoff;
 	char				*p, *hp;
+	size_t				qsoff, idx;
 	int				m, flags, exists;
 
 	if (http_request_count >= http_request_limit) {
@@ -2038,6 +2038,11 @@ http_request_new(struct connection *c, const char *host,
 
 	req->host = host;
 	req->path = path;
+
+	for (idx = 0; idx < HTTP_CAPTURE_GROUPS; idx++) {
+		req->cgroups[idx].rm_so = -1;
+		req->cgroups[idx].rm_eo = -1;
+	}
 
 #if defined(KORE_USE_PYTHON)
 	req->py_req = NULL;
