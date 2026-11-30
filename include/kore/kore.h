@@ -970,7 +970,7 @@ char		*kore_read_line(FILE *, char *, size_t);
 
 #if !defined(KORE_NO_HTTP)
 /* websocket.c */
-void		kore_websocket_handshake(struct http_request *,
+int		kore_websocket_handshake(struct http_request *,
 		    const char *, const char *, const char *);
 int		kore_websocket_send_clean(struct netbuf *);
 void		kore_websocket_send(struct connection *,

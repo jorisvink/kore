@@ -46,7 +46,7 @@ static void	websocket_disconnect(struct connection *);
 static void	websocket_frame_build(struct kore_buf *, u_int8_t,
 		    const void *, size_t);
 
-void
+int
 kore_websocket_handshake(struct http_request *req, const char *onconnect,
     const char *onmessage, const char *ondisconnect)
 {
@@ -58,19 +58,19 @@ kore_websocket_handshake(struct http_request *req, const char *onconnect,
 
 	if (!http_request_header(req, "sec-websocket-key", &key)) {
 		http_response(req, HTTP_STATUS_BAD_REQUEST, NULL, 0);
-		return;
+		return (KORE_RESULT_ERROR);
 	}
 
 	if (!http_request_header(req, "sec-websocket-version", &version)) {
 		http_response_header(req, "sec-websocket-version", "13");
 		http_response(req, HTTP_STATUS_BAD_REQUEST, NULL, 0);
-		return;
+		return (KORE_RESULT_ERROR);
 	}
 
 	if (strcmp(version, "13")) {
 		http_response_header(req, "sec-websocket-version", "13");
 		http_response(req, HTTP_STATUS_BAD_REQUEST, NULL, 0);
-		return;
+		return (KORE_RESULT_ERROR);
 	}
 
 	buf = kore_buf_alloc(128);
@@ -84,7 +84,7 @@ kore_websocket_handshake(struct http_request *req, const char *onconnect,
 
 	if (!kore_base64_encode(digest, sizeof(digest), &base64)) {
 		http_response(req, HTTP_STATUS_INTERNAL_ERROR, NULL, 0);
-		return;
+		return (KORE_RESULT_ERROR);
 	}
 
 	http_response_header(req, "upgrade", "websocket");
@@ -129,6 +129,8 @@ kore_websocket_handshake(struct http_request *req, const char *onconnect,
 
 	if (req->owner->ws_connect != NULL)
 		kore_runtime_wsconnect(req->owner->ws_connect, req->owner);
+
+	return (KORE_RESULT_OK);
 }
 
 int
