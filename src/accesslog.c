@@ -171,6 +171,8 @@ kore_accesslog(struct http_request *req)
 
 		hdr = (struct kore_alog_header *)
 		    (worker->lb.buf + worker->lb.offset);
+
+		avail -= sizeof(*hdr);
 		worker->lb.offset += sizeof(*hdr);
 
 		len = snprintf(worker->lb.buf + worker->lb.offset, avail,
