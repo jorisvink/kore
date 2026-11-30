@@ -1549,7 +1549,7 @@ python_runtime_validator(void *addr, struct http_request *req, const void *data)
 			fatal("%s: PyTuple_SetItem failed", __func__);
 	} else {
 		if ((arg = PyUnicode_FromString(data)) == NULL)
-			fatal("python_runtime_validator: PyUnicode failed");
+			return (KORE_RESULT_ERROR);
 
 		if ((args = PyTuple_New(2)) == NULL)
 			fatal("%s: PyTuple_New failed", __func__);
@@ -1626,8 +1626,11 @@ python_runtime_wsmessage(void *addr, struct connection *c, u_int8_t op,
 
 	switch (op) {
 	case WEBSOCKET_OP_TEXT:
-		if ((pydata = PyUnicode_FromStringAndSize(data, len)) == NULL)
-			fatal("wsmessage: PyUnicode_AsUTF8AndSize failed");
+		if ((pydata = PyUnicode_FromStringAndSize(data, len)) == NULL) {
+			Py_DECREF(pyc);
+			Py_DECREF(pyop);
+			return;
+		}
 		break;
 	case WEBSOCKET_OP_BINARY:
 		if ((pydata = PyBytes_FromStringAndSize(data, len)) == NULL)
