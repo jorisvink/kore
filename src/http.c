@@ -2294,6 +2294,7 @@ http_argument_add(struct http_request *req, char *name, char *value, int qs,
 {
 	struct http_arg			*q;
 	struct kore_route_params	*p;
+	int				ret;
 
 	if (decode) {
 		if (!http_argument_urldecode(name, qs))
@@ -2317,7 +2318,8 @@ http_argument_add(struct http_request *req, char *name, char *value, int qs,
 				return;
 		}
 
-		if (!kore_validator_check(req, p->validator, value))
+		ret = kore_validator_check(req, p->validator, value);
+		if (ret != KORE_RESULT_OK)
 			break;
 
 		q = kore_malloc(sizeof(struct http_arg));
