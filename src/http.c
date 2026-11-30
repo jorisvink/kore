@@ -384,7 +384,7 @@ http_process_request(struct http_request *req)
 	}
 
 	if (req->rt != NULL && req->rt->dom->accesslog)
-		kore_accesslog(req);
+		kore_accesslog(req, req->rt->dom);
 
 	req->flags |= HTTP_REQUEST_DELETE;
 }
@@ -1891,7 +1891,7 @@ http_check_redirect(struct http_request *req, struct kore_domain *dom)
 	kore_buf_cleanup(&location);
 
 	if (dom->accesslog)
-		kore_accesslog(req);
+		kore_accesslog(req, dom);
 
 	return (KORE_RESULT_OK);
 }

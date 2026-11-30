@@ -58,7 +58,7 @@ kore_accesslog_worker_init(void)
 }
 
 void
-kore_accesslog(struct http_request *req)
+kore_accesslog(struct http_request *req, struct kore_domain *dom)
 {
 	struct timespec		ts;
 	struct tm		*tm;
@@ -197,7 +197,7 @@ kore_accesslog(struct http_request *req)
 		}
 
 		hdr->loglen = len;
-		hdr->domain = req->rt->dom->id;
+		hdr->domain = dom->id;
 
 		worker->lb.offset += (size_t)len;
 		break;

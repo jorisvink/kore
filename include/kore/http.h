@@ -355,7 +355,7 @@ extern int		http_pretty_error;
 extern char		*http_body_disk_path;
 extern struct kore_pool	http_header_pool;
 
-void		kore_accesslog(struct http_request *);
+void		kore_accesslog(struct http_request *, struct kore_domain *);
 
 void		http_init(void);
 void		http_parent_init(void);
