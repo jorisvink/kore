@@ -485,7 +485,11 @@ http_request_free(struct http_request *req)
 	req->path = NULL;
 	req->headers = NULL;
 
-	TAILQ_REMOVE(&http_requests, req, list);
+	if (req->flags & HTTP_REQUEST_SLEEPING)
+		TAILQ_REMOVE(&http_requests_sleeping, req, list);
+	else
+		TAILQ_REMOVE(&http_requests, req, list);
+
 	if (req->owner != NULL)
 		TAILQ_REMOVE(&(req->owner->http_requests), req, olist);
 
