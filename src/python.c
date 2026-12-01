@@ -1785,7 +1785,7 @@ python_runtime_connect(void *addr, struct connection *c)
 		kore_connection_disconnect(c);
 	}
 
-	Py_DECREF(pyret);
+	Py_XDECREF(pyret);
 }
 
 static void
