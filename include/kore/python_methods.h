@@ -268,7 +268,7 @@ static PyTypeObject pydomain_type = {
 struct pysuspend_op {
 	PyObject_HEAD
 	int			state;
-	int			delay;
+	u_int64_t		delay;
 	struct python_coro	*coro;
 	struct kore_timer	*timer;
 };

@@ -2706,9 +2706,9 @@ static PyObject *
 python_kore_suspend(PyObject *self, PyObject *args)
 {
 	struct pysuspend_op	*op;
-	int			delay;
+	u_int64_t		delay;
 
-	if (!PyArg_ParseTuple(args, "i", &delay))
+	if (!PyArg_ParseTuple(args, "K", &delay))
 		return (NULL);
 
 	op = PyObject_New(struct pysuspend_op, &pysuspend_op_type);
