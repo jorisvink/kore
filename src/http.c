@@ -858,6 +858,11 @@ http_header_recv(struct netbuf *nb)
 			return (KORE_RESULT_OK);
 		}
 
+		if (strcasecmp(headers[i], "host")) {
+			host = NULL;
+			continue;
+		}
+
 		skip = i;
 		break;
 	}
